@@ -1,0 +1,30 @@
+---
+// Cuatro testigos de perforación: cada área es una muestra que sale de la tierra al bajar.
+import '../styles/frentes.css';
+import Foto from './Foto.astro';
+const FRENTES = [
+  { nombre: 'Yacimientos', foto: 'nucleo', materias: 'Propiedades de la Roca Yacimiento, Fluidos de Yacimiento, Pruebas de Presión y Simulación',
+    texto: 'Caracterizas la roca y sus fluidos, y calculas cuánto se puede sacar y a qué ritmo.' },
+  { nombre: 'Perforación', foto: 'banco', materias: 'Perforación I y II, Perfilaje de Pozos y Operaciones de Campo',
+    texto: 'Diseñas el pozo, escoges los fluidos de perforación y controlas las presiones para llegar sin incidentes.' },
+  { nombre: 'Producción', foto: 'estufa', materias: 'Producción por Flujo Natural, Levantamiento Artificial e Inyección de Agua',
+    texto: 'Llevas el crudo del fondo a la superficie y decides cómo mantenerlo fluyendo durante años.' },
+  { nombre: 'Crudos, gas y derivados', foto: 'cromatografo', materias: 'Crudos y Derivados, Combustibles y Lubricantes, y Transporte y Distribución de Gas',
+    texto: 'Analizas la calidad de lo que se produce y cómo se transporta hasta quien lo usa.' },
+] as const;
+---
+<section class="sec frentes" id="frentes">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Del yacimiento al surtidor</h2><p>Geología, física y química puestas a sacar energía del subsuelo con cuidado. Así se reparte lo que vas a aprender.</p></div>
+    <div class="testigos">
+      {FRENTES.map((f) => (
+        <article class="testigo" data-frente>
+          <div class="testigo__f"><Foto nombre={f.foto} /></div>
+          <h3 class="sub">{f.nombre}</h3>
+          <p>{f.texto}</p>
+          <p class="testigo__m"><b>En la malla:</b> {f.materias}.</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

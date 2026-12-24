@@ -1,0 +1,36 @@
+---
+// Perfil del egresado: las cinco áreas en filas cortas dentro de una sola tarjeta. Los casos son ejemplos; las materias, de la malla.
+import '../styles/perfil.css';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+const AREAS = [
+  { nombre: 'Yacimientos y modelamiento', icono: 'layers', materias: ['Propiedades de la Roca Yacimiento', 'Simulación de Yacimientos'],
+    caso: 'Modelas un campo que declina y propones dónde inyectar.' },
+  { nombre: 'Perforación y completamiento', icono: 'drill', materias: ['Perforación I', 'Perfilaje de Pozos'],
+    caso: 'Trazas un pozo desviado para llegar bajo un río sin tocarlo.' },
+  { nombre: 'Producción y levantamiento', icono: 'gauge', materias: ['Producción por Flujo Natural', 'Levantamiento Artificial'],
+    caso: 'Escoges la bomba para un pozo que dejó de fluir solo.' },
+  { nombre: 'Geociencias del petróleo', icono: 'mountain', materias: ['Geología Física', 'Procesos Sedimentarios y Geología de Yacimientos'],
+    caso: 'Correlacionas las capas de dos pozos y encuentras una falla.' },
+  { nombre: 'Transición energética', icono: 'leaf', materias: ['Termodinámica General', 'Fenómenos de Transporte'],
+    caso: 'Evalúas si una roca sello puede guardar CO2 bajo tierra.' },
+];
+---
+<section class="sec egresado" id="egresado">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Perfil del egresado</h2><p>Cinco caminos, con un ejemplo de cada uno y las materias que te preparan.</p></div>
+    <div class="perfil">
+      <figure class="perfil__foto"><Foto nombre="yacimientos" /></figure>
+      <div class="perfil__areas">
+        {AREAS.map((a) => (
+          <article class="area" data-area>
+            <span class="area__i"><Icono nombre={a.icono} px={22} /></span>
+            <h3 class="sub">{a.nombre}</h3>
+            <p data-caso>{a.caso}</p>
+            <ul class="area__m" data-materias aria-label="Materias que te preparan">{a.materias.map((m) => <li>{m}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

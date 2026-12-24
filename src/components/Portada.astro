@@ -1,0 +1,50 @@
+---
+// La entrada es un pozo: un corte 3D del subsuelo que la cámara recorre mientras se baja (src/scripts/pozo.js).
+// Sin WebGL queda la imagen del mismo corte, y el texto se lee igual.
+import '../styles/portada.css';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const DATOS = [['Duración', `${p.semestres} semestres`], ['Plan', `${p.creditos} créditos`], ['Título', p.titulo]];
+const PARADAS = [
+  { nombre: 'En la superficie', texto: 'El balancín sube el crudo cuando la presión del yacimiento ya no alcanza. Arriba se separa en petróleo, gas y agua.', materias: 'Levantamiento Artificial y Manejo de Producción de Petróleo y Gas' },
+  { nombre: 'La roca sello', texto: 'Una capa casi impermeable doblada como un domo. Ahí quedan atrapados los hidrocarburos que venían subiendo.', materias: 'Geología Física y Procesos Sedimentarios' },
+  { nombre: 'El yacimiento', texto: 'No es un lago: es roca porosa empapada. El gas queda arriba, el petróleo debajo, y un pozo horizontal lo recorre.', materias: 'Fluidos de Yacimiento y Simulación de Yacimientos' },
+  { nombre: 'El agua del fondo', texto: 'Empuja el petróleo hacia el pozo. Cuando su presión no basta, se inyecta agua para recobrar más.', materias: 'Inyección de Agua y Pruebas de Presión' },
+];
+---
+<section class="portada" id="portada">
+  <div class="pozo" aria-hidden="true">
+    <img class="pozo__foto" src="/img/pozo.webp" alt="" width="1600" height="900" fetchpriority="high" />
+    <canvas class="pozo__lienzo"></canvas>
+    <span class="sarta"><i></i></span>
+  </div>
+  <div class="capas">
+    <div class="ancho capa capa--entrada">
+      <div class="capa__t">
+        <h1 class="portada__t">Ingeniería de <span>Petróleos</span></h1>
+        <p class="portada__p">Encuentra, produce y cuida la energía que está bajo tierra. Se estudia en la Facultad de Minas, UNAL Medellín.</p>
+        <dl class="ficha">{DATOS.map(([que, valor]) => <div><dt>{que}</dt><dd>{valor}</dd></div>)}</dl>
+        <p class="portada__baja">Baja para recorrer un pozo</p>
+      </div>
+    </div>
+    {PARADAS.map((x) => (
+      <div class="ancho capa">
+        <div class="capa__v vidrio-osc">
+          <h2 class="sub">{x.nombre}</h2>
+          <p>{x.texto}</p>
+          <p class="capa__m">Lo estudias en {x.materias}.</p>
+        </div>
+      </div>
+    ))}
+    <p class="ancho capas__nota">Corte esquemático, no está a escala.</p>
+  </div>
+</section>
+<script>
+  const portada = document.querySelector('.portada');
+  // La librería 3D llega después de pintar la página; si algo falla queda la imagen
+  const montar = () => import('../scripts/pozo.js').then((m) => m.montar(portada)).catch((e) => console.warn('Sin escena 3D:', e.message));
+  // Primero carga toda la página; la escena 3D va después, para no retrasarla
+  const luego = () => ('requestIdleCallback' in window ? requestIdleCallback(montar, { timeout: 2000 }) : setTimeout(montar, 300));
+  if (document.readyState === 'complete') luego();
+  else addEventListener('load', luego, { once: true });
+</script>
